@@ -8,6 +8,21 @@ SongBench is a benchmark designed to evaluate the quality of AI-generated songs 
 
 ⚠️ The full test dataset (lyrics and prompts) will be released after the review process.
 
+
+## Quick Start
+
+### Installation
+```bash
+git clone xxx
+cd SongBench
+pip install -r requirements.txt
+```
+
+evaluate:
+```bash
+python eval.py -i <input_audio_dir> -o <output_dir>
+```
+
 ---
 
 ## Overview
