@@ -26,11 +26,22 @@ SongBench contains song samples paired with structured lyrics and textual prompt
 
 ## Data
 
-Each sample in test dataset is represented as a JSON object containing:
+SongBench provides two prompt datasets in JSON format.
+
+### 1. OOD Test Prompts
+
+The **out-of-distribution (OOD) test set** contains prompts used to generate songs for evaluation.  
+Experimental results reported in the paper are primarily based on songs generated from these prompts.
+
+### 2. Training Prompts
+
+The **training prompt set** contains prompts used to generate audio samples during model training or evaluation data construction.
+
+Each sample is represented as a JSON object containing:
 
 - **idx**: sample identifier  
 - **gt_lyric**: structured lyrics with section tags  
-- **text_prompt**: textual description of musical style and attributes  
+- **text_prompt**: textual description of musical style, emotion, and instrumentation  
 
 Example:
 
