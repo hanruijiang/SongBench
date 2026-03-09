@@ -55,7 +55,7 @@ The **training prompt set** contains prompts used to generate audio samples duri
 Each sample is represented as a JSON object containing:
 
 - **idx**: sample identifier  
-- **gt_lyric**: structured lyrics with section tags  
+- **lyric**: structured lyrics with section tags  
 - **text_prompt**: textual description of musical style, emotion, and instrumentation  
 
 Example:
@@ -63,7 +63,7 @@ Example:
 ```json
 {
   "idx": "1",
-  "gt_lyric": "[intro]\n\n[verse]\n漂泊在无尽的沧海\n寻觅那颗失落的心\n...",
+  "lyric": "[intro]\n\n[verse]\n漂泊在无尽的沧海\n寻觅那颗失落的心\n...",
   "text_prompt": "Pop Ballad (Mandopop), Resilient, Piano, Electric Guitar, String Section, Drum Kit"
 }
 ```
