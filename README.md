@@ -1,5 +1,5 @@
 # 🎶 SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment
-[![Arxiv Paper](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)]() [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE.txt)
+[![Arxiv Paper](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)]() [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE.txt) ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 
 ---
 
@@ -37,14 +37,15 @@ python eval.py -i /path/to/audio_directory -o /path/to/output
 ---
 
 ## 🎯 Experimental Results
-* **Correlation Analysis**
-![alt text](assets/exp-corr.png)
 
-* **Comparative Evaluation**
-![alt text](assets/exp-comp.png)
+#### 1、Correlation Analysis
+![Correlation Analysis Results](assets/exp-corr.png)
 
-* **AB test**
-![alt text](assets/exp-AB.png)
+#### 2、Comparative Evaluation  
+![Comparative Evaluation Results](assets/exp-comp.png)
+
+#### 3、AB Test
+![AB Test Results](assets/exp-AB.png)
 
 ---
 ## 📋 Test Prompts
