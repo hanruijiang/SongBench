@@ -1,5 +1,5 @@
 # 🎶 SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment
-[![Arxiv Paper](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)](https://arxiv.org/pdf/2505.10793) ![License](https://img.shields.io/badge/License-SongBench--License-green)
+[![Arxiv Paper](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)]() [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE.txt)
 
 ---
 
