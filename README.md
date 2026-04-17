@@ -92,10 +92,5 @@ This project references and builds upon the excellent work from **[SongEval](htt
 If you use SongBench in your research, please cite our paper:
 
 ```bibtex
-@article{songbench2026,
-  title={SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment},
-  author={Wu, Dapeng and contributors},
-  journal={arXiv preprint},
-  year={2026},
-}
+
 ```
