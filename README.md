@@ -1,69 +1,101 @@
-# SongBench
+# 🎶 SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment
+[![Arxiv Paper](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)](https://arxiv.org/pdf/2505.10793) ![License](https://img.shields.io/badge/License-SongBench--License-green)
 
-Official repository for the paper:
+---
 
-**SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment**
+## 📊 Overview
 
-SongBench is a benchmark designed to evaluate the quality of AI-generated songs across multiple musical dimensions. 
+🎯 A comprehensive benchmark designed to evaluate the quality of AI-generated songs across multiple musical dimensions with fine-grained assessment capabilities. SongBench provides a specialized framework for song assessment across seven key dimensions grounded in the essential elements considered during actual song composition process.
 
-⚠️ The full test dataset (lyrics and prompts) will be released after the review process.
-
-
-## Quick Start
+- **🎤 Vocal** - Assesses vocal quality, including clarity, pitch stability, and vocal techniques (e.g., vibrato, portamento).
+- **🎸 Instrument** - Evaluates the realism and synthesis quality of instruments and their acoustic fidelity.
+- **🎼 Melody** - Assesses melodic richness and memorability, focusing on the creative quality of the musical lines.
+- **📋 Structure** - Evaluates the organization of song sections (e.g., verse, chorus, bridge), ensuring natural transitions and adherence to compositional logic.
+- **🎹 Arrangement** - Assesses the artistry of the harmonic framework and instrumental orchestration.
+- **🎚️ Mixing** - Evaluates post-production quality, focusing on the balance between tracks and the clarity of spatial imaging.
+- **🌟 Musicality** - A holistic appraisal of the song's overall artistic impact and auditory pleasure.
+## 🚀 Quick Start
 
 ### Installation
 ```bash
-git clone xxx
+git clone https://github.com/Tencent/SongBench.git
 cd SongBench
 pip install -r requirements.txt
 ```
 
-evaluate:
+### Evaluation
 ```bash
-python eval.py -i <input_audio_dir> -o <output_dir>
+# Evaluate a single audio file:
+python eval.py -i /path/to/audio.mp3 -o /path/to/output
+
+# Evaluate a list of audio files:
+python eval.py -i /path/to/audio_list.txt -o /path/to/output
+
+# Evaluate all audio files in a directory:
+python eval.py -i /path/to/audio_directory -o /path/to/output
 ```
-
 ---
 
-## Overview
+## 🎯 Experimental Results
+* **Correlation Analysis**
+![alt text](assets/exp-corr.png)
 
-SongBench contains song samples paired with structured lyrics and textual prompts. The benchmark is designed to assess generation quality from multiple aspects such as:
+* **Comparative Evaluation**
+![alt text](assets/exp-comp.png)
 
-- Vocal
-- Instrument
-- Melody
-- Structure
-- Arrangement
-- Mixing
-- Musicality
+* **AB test**
+![alt text](assets/exp-AB.png)
 
 ---
-
-## Data
-
-SongBench provides two prompt datasets in JSON format.
-
-### 1. OOD Test Prompts
-
-The **out-of-distribution (OOD) test set** contains prompts used to generate songs for evaluation.  
-Experimental results reported in the paper are primarily based on songs generated from these prompts.
-
-### 2. Training Prompts
-
-The **training prompt set** contains prompts used to generate audio samples during model training or evaluation data construction.
+## 📋 Test Prompts
+The out-of-distribution (OOD) test set contains prompts used to generate songs for evaluation. Experimental results reported in the paper are primarily based on songs generated from these prompts. The complete test set is available at `prompts/test100.jsonl`.
 
 Each sample is represented as a JSON object containing:
-
-- **idx**: sample identifier  
-- **lyric**: structured lyrics with section tags  
-- **text_prompt**: textual description of musical style, emotion, and instrumentation  
+- idx: sample identifier
+- lyric: structured lyrics with section tags
+- text_prompt: textual description of musical style, emotion, and instrumentation
 
 Example:
-
-```json
+```
 {
   "idx": "1",
   "lyric": "[intro]\n\n[verse]\n漂泊在无尽的沧海\n寻觅那颗失落的心\n...",
   "text_prompt": "Pop Ballad (Mandopop), Resilient, Piano, Electric Guitar, String Section, Drum Kit"
+}
+```
+---
+
+## 📜 License
+
+SongBench is licensed under the SongBench License Terms. Please see the [LICENSE.txt](LICENSE.txt) file for complete details.
+
+**Key License Terms:**
+- Free for academic and research use
+- Commercial use is prohibited
+- Requires attribution
+- Includes warranty disclaimer
+
+**Third-Party Components:**
+This project builds upon open-source components that remain licensed under their original licenses. Please refer to the LICENSE.txt file for complete attribution details.
+
+---
+
+## 🙏 Acknowledgement
+
+This project references and builds upon the excellent work from **[SongEval](https://github.com/ASLP-lab/SongEval)**.
+
+---
+
+
+## 📖 Citation
+
+If you use SongBench in your research, please cite our paper:
+
+```bibtex
+@article{songbench2026,
+  title={SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment},
+  author={Wu, Dapeng and contributors},
+  journal={arXiv preprint},
+  year={2026},
 }
 ```
