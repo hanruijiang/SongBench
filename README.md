@@ -82,7 +82,9 @@ This project builds upon open-source components that remain licensed under their
 
 ## 🙏 Acknowledgement
 
-This project references and builds upon the excellent work from **[SongEval](https://github.com/ASLP-lab/SongEval)**.
+This project references and builds upon the excellent work from:
+- **[SongEval](https://github.com/ASLP-lab/SongEval)**.
+- **[MuQ](https://github.com/tencent-ailab/muq)**
 
 ---
 
