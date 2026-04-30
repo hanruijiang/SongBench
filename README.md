@@ -95,5 +95,13 @@ This project references and builds upon the excellent work from:
 If you use SongBench in your research, please cite our paper:
 
 ```bibtex
-
+@misc{wu2026songbenchfinegrainedmultiaspectbenchmark,
+      title={SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment}, 
+      author={Dapeng Wu and Shun Lei and Wei Tan and Guangzheng Li and Yunzhe Wang and Huaicheng Zhang and Lishi Zuo and Zhiyong Wu},
+      year={2026},
+      eprint={2604.25937},
+      archivePrefix={arXiv},
+      primaryClass={eess.AS},
+      url={https://arxiv.org/abs/2604.25937}, 
+}
 ```
