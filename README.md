@@ -4,15 +4,15 @@ This repository is an inference-only version of [Tencent/SongBench](https://gith
 
 ## Installation
 
-Python 3.10+ is recommended. Install the dependencies:
+Python 3.11 is recommended. Install the dependencies:
 
 ```bash
-git clone https://github.com/hanruijiang/SongBench.git
+git clone -b cleanup/inference-only --single-branch https://github.com/hanruijiang/SongBench.git
 cd SongBench
 pip install -r requirements.txt
 ```
 
-The SongBench checkpoint is included at `ckpt/songbench.safetensors`. Audio inference loads `OpenMuQ/MuQ-large-msd-iter` from Hugging Face on first use; internet access or a cached copy is required. CUDA is used automatically when available, otherwise CPU is used.
+The SongBench checkpoint is included at `ckpt/songbench.safetensors`. Audio inference loads `OpenMuQ/MuQ-large-msd-iter` from Hugging Face on first use; internet access or a cached copy is required. Inference using precomputed MuQ features does not load the MuQ model. CUDA is used automatically when available, otherwise CPU is used.
 
 ## Inference
 
@@ -29,7 +29,7 @@ python inference.py -i audio_directory -o results
 # Force CPU
 python inference.py -i song.wav -o results --use_cpu
 
-# Precomputed MuQ layer-6 features, shape [T, 1024] or [1, T, 1024]
+# Precomputed MuQ layer-6 floating-point features, shape [T, 1024] or [1, T, 1024]
 python inference.py -i features.npy -o results
 ```
 

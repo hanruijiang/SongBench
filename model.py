@@ -44,8 +44,6 @@ class Generator(nn.Module):
         output: [B, num_classes]
         '''
 
-        B, T, D = ssl_feature.shape
-
         ssl_feature = self.ffd(ssl_feature)
 
         tmp_ssl_feature = ssl_feature

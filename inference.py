@@ -31,11 +31,14 @@ class SongBench:
             num_classes=7, attn_layer_num=4,
         )
         state = load_file(str(checkpoint), device="cpu")
-        # Retain the original checkpoint-loading behavior.
+        # Never score with randomly initialized parameters missing from a checkpoint.
         keys = self.model.load_state_dict(state, strict=False)
-        if keys.missing_keys or keys.unexpected_keys:
+        if keys.missing_keys:
+            raise RuntimeError(f"Checkpoint missing required keys: {keys.missing_keys}")
+        if keys.unexpected_keys:
             warnings.warn(
-                f"Checkpoint key mismatch: {keys}", RuntimeWarning, stacklevel=2
+                f"Checkpoint contains unused keys: {keys.unexpected_keys}",
+                RuntimeWarning, stacklevel=2,
             )
         self.model = self.model.to(self.device).eval()
         self.muq = None
@@ -48,14 +51,10 @@ class SongBench:
 
         if suffix == ".npy":
             features = np.load(path, allow_pickle=False)
+            if not np.issubdtype(features.dtype, np.floating):
+                raise ValueError(f"Expected floating-point MuQ features: {path}")
             if features.ndim == 2:
                 features = features[None, ...]
-            if (
-                features.ndim != 3 or features.shape[0] != 1
-                or features.shape[1] == 0 or features.shape[2] != 1024
-                or not np.isfinite(features).all()
-            ):
-                raise ValueError(f"Invalid MuQ features: {path}; expected [T, 1024] or [1, T, 1024]")
             features = torch.as_tensor(features, dtype=torch.float32, device=self.device)
         elif suffix in AUDIO_EXTENSIONS:
             import librosa
@@ -70,7 +69,18 @@ class SongBench:
         else:
             raise ValueError(f"Unsupported input: {path}")
 
+        if (
+            features.ndim != 3 or features.shape[0] != 1
+            or features.shape[1] == 0 or features.shape[2] != 1024
+        ):
+            raise ValueError(f"Invalid MuQ features: {path}; expected [T, 1024] or [1, T, 1024]")
+        if not torch.isfinite(features).all():
+            raise ValueError(f"Non-finite MuQ features: {path}")
+
         scores = self.model(features).squeeze(0)
+        if not torch.isfinite(scores).all():
+            raise ValueError(f"Non-finite scores: {path}")
+
         return {name: round(score.item(), 4) for name, score in zip(SCORE_NAMES, scores)}
 
 
@@ -122,7 +132,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     output_path = args.output_dir / f"result_{args.input_path.resolve().name}.json"
     output_path.write_text(
-        json.dumps(results, indent=4, ensure_ascii=False, sort_keys=True) + "\n",
+        json.dumps(results, indent=4, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",
     )
     print(f"Results saved to {output_path}")
