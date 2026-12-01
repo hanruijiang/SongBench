@@ -1,107 +1,66 @@
-# 🎶 SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment
-[![Arxiv Paper](https://img.shields.io/badge/arXiv-Paper-<COLOR>.svg)]() [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE.txt) ![Python](https://img.shields.io/badge/Python-3.10+-blue)
+# SongBench — Inference Only
 
----
+This repository is an inference-only version of [Tencent/SongBench](https://github.com/Tencent/SongBench), a model for fine-grained song quality scoring. It returns seven scores on a 1–10 scale: Melody, Arrangement, Musicality, Vocal, Instrumental, Mixing and Structure.
 
-## 📊 Overview
+## Installation
 
-🎯 A comprehensive benchmark designed to evaluate the quality of AI-generated songs across multiple musical dimensions with fine-grained assessment capabilities. SongBench provides a specialized framework for song assessment across seven key dimensions grounded in the essential elements considered during actual song composition process.
+Python 3.11 is recommended. Install the dependencies:
 
-- **🎤 Vocal** - Assesses vocal quality, including clarity, pitch stability, and vocal techniques (e.g., vibrato, portamento).
-- **🎸 Instrument** - Evaluates the realism and synthesis quality of instruments and their acoustic fidelity.
-- **🎼 Melody** - Assesses melodic richness and memorability, focusing on the creative quality of the musical lines.
-- **📋 Structure** - Evaluates the organization of song sections (e.g., verse, chorus, bridge), ensuring natural transitions and adherence to compositional logic.
-- **🎹 Arrangement** - Assesses the artistry of the harmonic framework and instrumental orchestration.
-- **🎚️ Mixing** - Evaluates post-production quality, focusing on the balance between tracks and the clarity of spatial imaging.
-- **🌟 Musicality** - A holistic appraisal of the song's overall artistic impact and auditory pleasure.
-## 🚀 Quick Start
-
-### Installation
 ```bash
-git clone https://github.com/Tencent/SongBench.git
+git clone -b cleanup/inference-only --single-branch https://github.com/hanruijiang/SongBench.git
 cd SongBench
 pip install -r requirements.txt
 ```
 
-### Evaluation
+The SongBench checkpoint is included at `ckpt/songbench.safetensors`. Audio inference loads `OpenMuQ/MuQ-large-msd-iter` from Hugging Face on first use; internet access or a cached copy is required. Inference using precomputed MuQ features does not load the MuQ model. CUDA is used automatically when available, otherwise CPU is used.
+
+## Inference
+
 ```bash
-# Evaluate a single audio file:
-python eval.py -i /path/to/audio.mp3 -o /path/to/output
+# Single audio file
+python inference.py -i song.mp3 -o results
 
-# Evaluate a list of audio files:
-python eval.py -i /path/to/audio_list.txt -o /path/to/output
+# Text file containing one input path per line (relative to the working directory or absolute)
+python inference.py -i audio_list.txt -o results
 
-# Evaluate all audio files in a directory:
-python eval.py -i /path/to/audio_directory -o /path/to/output
+# All supported files in a directory (non-recursive)
+python inference.py -i audio_directory -o results
+
+# Force CPU
+python inference.py -i song.wav -o results --use_cpu
+
+# Precomputed MuQ layer-6 floating-point features, shape [T, 1024] or [1, T, 1024]
+python inference.py -i features.npy -o results
 ```
----
 
-## 🎯 Experimental Results
+Supported audio formats: WAV, MP3, FLAC. Audio is converted to mono at 24 kHz. Use `--checkpoint` to specify a different compatible checkpoint.
 
-#### 1、Correlation Analysis
-![Correlation Analysis Results](assets/exp-corr.png)
+The output is a JSON file named `result_<input basename>.json` containing seven scores per input filename stem. Input filenames must have unique stems. Invalid inputs raise an error. No benchmark aggregate statistics are generated.
 
-#### 2、Comparative Evaluation  
-![Comparative Evaluation Results](assets/exp-comp.png)
+### Python API
 
-#### 3、AB Test
-![AB Test Results](assets/exp-AB.png)
+```python
+from inference import SongBench
 
----
-## 📋 Test Prompts
-The out-of-distribution (OOD) test set contains prompts used to generate songs for evaluation. Experimental results reported in the paper are primarily based on songs generated from these prompts. The complete test set is available at `prompts/test100.jsonl`.
-
-Each sample is represented as a JSON object containing:
-- idx: sample identifier
-- lyric: structured lyrics with section tags
-- text_prompt: textual description of musical style, emotion, and instrumentation
-
-Example:
+model = SongBench()
+scores = model.predict("song.wav")
+print(scores)
 ```
-{
-  "idx": "1",
-  "lyric": "[intro]\n\n[verse]\n漂泊在无尽的沧海\n寻觅那颗失落的心\n...",
-  "text_prompt": "Pop Ballad (Mandopop), Resilient, Piano, Electric Guitar, String Section, Drum Kit"
-}
-```
----
 
-## 📜 License
+## License and attribution
 
-SongBench is licensed under the SongBench License Terms. Please see the [LICENSE.txt](LICENSE.txt) file for complete details.
+The original [SongBench license](LICENSE.txt) applies: academic use only, no commercial or production use. This project uses [MuQ](https://github.com/tencent-ailab/muq) and builds on [SongEval](https://github.com/ASLP-lab/SongEval).
 
-**Key License Terms:**
-- Free for academic and research use
-- Commercial use is prohibited
-- Requires attribution
-- Includes warranty disclaimer
-
-**Third-Party Components:**
-This project builds upon open-source components that remain licensed under their original licenses. Please refer to the LICENSE.txt file for complete attribution details.
-
----
-
-## 🙏 Acknowledgement
-
-This project references and builds upon the excellent work from:
-- **[SongEval](https://github.com/ASLP-lab/SongEval)**.
-- **[MuQ](https://github.com/tencent-ailab/muq)**
-
----
-
-
-## 📖 Citation
-
-If you use SongBench in your research, please cite our paper:
+Please cite the original [SongBench paper](https://arxiv.org/abs/2604.25937):
 
 ```bibtex
 @misc{wu2026songbenchfinegrainedmultiaspectbenchmark,
-      title={SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment}, 
-      author={Dapeng Wu and Shun Lei and Wei Tan and Guangzheng Li and Yunzhe Wang and Huaicheng Zhang and Lishi Zuo and Zhiyong Wu},
-      year={2026},
-      eprint={2604.25937},
-      archivePrefix={arXiv},
-      primaryClass={eess.AS},
-      url={https://arxiv.org/abs/2604.25937}, 
+  title={SongBench: A Fine-Grained Multi-Aspect Benchmark for Song Quality Assessment},
+  author={Dapeng Wu and Shun Lei and Wei Tan and Guangzheng Li and Yunzhe Wang and Huaicheng Zhang and Lishi Zuo and Zhiyong Wu},
+  year={2026},
+  eprint={2604.25937},
+  archivePrefix={arXiv},
+  primaryClass={eess.AS},
+  url={https://arxiv.org/abs/2604.25937}
 }
 ```
